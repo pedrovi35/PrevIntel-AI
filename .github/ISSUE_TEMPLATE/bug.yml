@@ -1,0 +1,26 @@
+name: Bug
+description: Algo não funciona como documentado.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não cole dados reais** (CNIS, CPF, NIT, nomes, documentos, chaves de API).
+        Reproduza com dados sintéticos. Falhas de segurança: use o reporte privado.
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado e obtido
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Commit ou versão

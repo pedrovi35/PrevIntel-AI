@@ -1,0 +1,111 @@
+# ---------------------------------------------------------------------------
+# REPOSITÓRIO PÚBLICO: nada de segredos, dados pessoais ou documentos reais.
+# Veja docs/governanca-de-dados.md e SECURITY.md.
+# ---------------------------------------------------------------------------
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+secrets/
+credentials*.json
+service-account*.json
+.netrc
+.pypirc
+
+# Dados (nunca versionar; ficam no MinIO local)
+data/
+dados/
+raw/
+bronze/
+silver/
+gold/
+snapshots/
+uploads/
+exports/
+relatorios_gerados/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Documentos: bloqueados fora das fixtures sintéticas rotuladas
+*.pdf
+*.doc
+*.docx
+*.odt
+*.rtf
+*.xls
+*.xlsx
+*.ods
+*.csv
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+!tests/fixtures/sintetico/sintetico_*.pdf
+!tests/fixtures/sintetico/*.csv
+
+# Modelos e caches de embeddings/LLM
+models/
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+.cache/
+hf_cache/
+ollama/
+
+# Volumes de serviços locais (Docker Compose)
+volumes/
+minio_data/
+postgres_data/
+langfuse_data/
+dagster_home/
+.dagster/
+tmp_dagster*/
+
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Streamlit (pode conter segredos)
+.streamlit/secrets.toml
+
+# IDE / SO
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

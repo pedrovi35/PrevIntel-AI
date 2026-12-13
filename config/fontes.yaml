@@ -1,0 +1,96 @@
+# Registro de fontes oficiais do corpus jurídico e de dados públicos.
+#
+# Regras (validadas por tools/validar_fontes.py, no pre-commit e no CI):
+#   - Somente domínios oficiais (.gov.br, .jus.br, .leg.br, .mp.br) e https.
+#   - Nenhuma lei, jurisprudência ou estatística sintética.
+#   - status "aprovada" exige licenca_termos e o bloco "coleta" completo,
+#     preenchido a partir de um teste de acesso feito com Python.
+#   - Nada de CAPTCHA, login privado ou scraping proibido. Não contornar bloqueios.
+#
+# status: pendente | aprovada | rejeitada | suspensa
+# tipo:   legislacao | dados_abertos | metadados_processuais | jurisprudencia
+#
+# Modelo do bloco "coleta" (preencher só após o teste de acesso):
+#   coleta:
+#     data: 2027-01-05              # data da coleta (AAAA-MM-DD)
+#     versao: "texto compilado"     # versão/edição publicada pela fonte
+#     vigencia: "a partir de ..."   # vigência do texto coletado
+#     sha256: "<64 hex>"            # hash do conteúdo bruto salvo no MinIO Bronze
+#     http_status: 200
+#     metodo: "GET direto"          # download público / API documentada
+
+versao_schema: 1
+
+fontes:
+  - id: planalto-ec-103-2019
+    titulo: Emenda Constitucional nº 103, de 12 de novembro de 2019
+    orgao: Presidência da República (Planalto)
+    tipo: legislacao
+    url: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc103.htm
+    status: pendente
+    obrigatoria: true
+    licenca_termos: null
+    coleta: null
+    observacoes: Fonte primária da reforma da previdência.
+
+  - id: planalto-lei-8213-1991
+    titulo: Lei nº 8.213, de 24 de julho de 1991 (Planos de Benefícios)
+    orgao: Presidência da República (Planalto)
+    tipo: legislacao
+    url: https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm
+    status: pendente
+    obrigatoria: true
+    licenca_termos: null
+    coleta: null
+    observacoes: Confirmar URL e versão compilada no teste de acesso.
+
+  - id: planalto-lei-8212-1991
+    titulo: Lei nº 8.212, de 24 de julho de 1991 (Custeio da Seguridade Social)
+    orgao: Presidência da República (Planalto)
+    tipo: legislacao
+    url: https://www.planalto.gov.br/ccivil_03/leis/l8212cons.htm
+    status: pendente
+    obrigatoria: true
+    licenca_termos: null
+    coleta: null
+    observacoes: Confirmar URL e versão compilada no teste de acesso.
+
+  - id: planalto-decreto-3048-1999
+    titulo: Decreto nº 3.048, de 6 de maio de 1999 (Regulamento da Previdência Social)
+    orgao: Presidência da República (Planalto)
+    tipo: legislacao
+    url: https://www.planalto.gov.br/ccivil_03/decreto/d3048.htm
+    status: pendente
+    obrigatoria: true
+    licenca_termos: null
+    coleta: null
+    observacoes: Confirmar URL e versão compilada no teste de acesso.
+
+  - id: inss-dados-abertos
+    titulo: Dados Abertos INSS (benefícios concedidos, emitidos e mantidos)
+    orgao: Instituto Nacional do Seguro Social (INSS)
+    tipo: dados_abertos
+    url: https://dadosabertos.inss.gov.br/dataset/
+    status: pendente
+    obrigatoria: true
+    licenca_termos: null
+    coleta: null
+    observacoes: >-
+      Usar apenas amostra agregada, sem dados pessoais. Nunca como histórico
+      individual. Registrar a licença declarada em cada dataset.
+
+  - id: cnj-datajud-api-publica
+    titulo: API Pública do DataJud
+    orgao: Conselho Nacional de Justiça (CNJ)
+    tipo: metadados_processuais
+    url: https://www.cnj.jus.br/sistemas/datajud/api-publica/
+    status: pendente
+    obrigatoria: false
+    licenca_termos: null
+    coleta: null
+    observacoes: >-
+      Opcional. Somente metadados processuais, sem inteiro teor. Verificar termos de
+      uso e autorização para uso comercial antes de integrar.
+
+# Jurisprudência: fora do MVP até existir fonte oficial, verificável e permitida
+# (inteiro teor ou ementa oficial). Abrir issue "Nova fonte" antes de incluir.

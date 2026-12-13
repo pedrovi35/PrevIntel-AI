@@ -1,0 +1,48 @@
+name: Nova fonte oficial
+description: Proposta de inclusão de fonte no corpus (legislação, dados abertos, metadados).
+title: "[Fonte] "
+labels: [fonte-de-dados]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Somente fontes **oficiais** (.gov.br, .jus.br, .leg.br), com download público estável
+        ou API documentada. Nada de CAPTCHA, login privado ou scraping proibido.
+        Veja docs/fontes-de-dados.md.
+  - type: input
+    id: url
+    attributes:
+      label: URL oficial
+    validations:
+      required: true
+  - type: input
+    id: orgao
+    attributes:
+      label: Órgão responsável
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      options: [legislacao, dados_abertos, metadados_processuais, jurisprudencia]
+    validations:
+      required: true
+  - type: textarea
+    id: termos
+    attributes:
+      label: Licença / termos de uso
+      description: Cole o link dos termos. Indique se há restrição a uso comercial.
+    validations:
+      required: true
+  - type: textarea
+    id: teste
+    attributes:
+      label: Teste de acesso com Python
+      description: Status HTTP, data, SHA-256 do conteúdo, versão e vigência observadas.
+  - type: textarea
+    id: justificativa
+    attributes:
+      label: Por que o MVP precisa desta fonte
+    validations:
+      required: true

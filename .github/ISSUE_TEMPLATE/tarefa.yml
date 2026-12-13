@@ -1,0 +1,39 @@
+name: Tarefa
+description: Uma unidade de trabalho de sprint (um PR pequeno).
+title: "[Tarefa] "
+labels: [tarefa]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Não cole dados reais** (CNIS, CPF, NIT, nomes, documentos). O repositório é público.
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: "S1 (dias 1–7)"
+    validations:
+      required: true
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Objetivo
+      description: O que deve existir ao final, do ponto de vista de quem usa.
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência executável esperada
+      description: Comando, teste ou demo que prova que a tarefa está pronta.
+    validations:
+      required: true
+  - type: checkboxes
+    id: dod
+    attributes:
+      label: Definição de pronto
+      options:
+        - label: Evidência executável
+        - label: Teste automatizado
+        - label: README curto
+        - label: Revisão cruzada por outra pessoa

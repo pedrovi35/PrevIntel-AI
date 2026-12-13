@@ -1,0 +1,13 @@
+# Todo PR exige revisão de um responsável (ative "Require review from Code Owners"
+# na regra de proteção da branch main). Ao entrar um segundo mantenedor ou o revisor
+# jurídico, acrescente-o abaixo para garantir revisão cruzada.
+
+*                      @pedrovi35
+
+# Áreas sensíveis: segurança, CI e fontes oficiais
+/.github/              @pedrovi35
+/tools/                @pedrovi35
+/config/fontes.yaml    @pedrovi35
+/SECURITY.md           @pedrovi35
+/.gitleaks.toml        @pedrovi35
+/.pre-commit-config.yaml @pedrovi35

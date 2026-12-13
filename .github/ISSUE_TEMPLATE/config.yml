@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidade (privado)
+    url: https://github.com/pedrovi35/PrevIntel-AI/security/advisories/new
+    about: Nunca abra issue pública para vulnerabilidades. Use o reporte privado.

@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencias]
+    groups:
+      ferramentas-dev:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    labels: [dependencias, ci]
+
+  # Quando o docker-compose.yml e os Dockerfiles forem adicionados (Sprint 1),
+  # incluir os ecossistemas "docker" e "docker-compose".

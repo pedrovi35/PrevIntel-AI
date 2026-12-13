@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Token com o mínimo de permissão. Nenhum segredo é usado neste workflow,
+# então PRs de forks rodam sem acesso a credenciais.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Lint, testes e verificações de dados
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Instalar ferramentas
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Lint e formatação
+        run: |
+          ruff check .
+          ruff format --check .
+
+      - name: Testes
+        run: python -m pytest
+
+      - name: Bloquear CPF/NIT e documentos reais
+        run: python tools/check_pii.py --all
+
+      - name: Validar registro de fontes oficiais
+        run: python tools/validar_fontes.py

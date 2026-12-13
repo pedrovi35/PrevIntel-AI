@@ -1,0 +1,50 @@
+# Instale uma vez: `pre-commit install`. Roda em todo commit.
+# As revisões são fixadas por SHA (proteção da cadeia de suprimentos);
+# o comentário indica a tag correspondente. Atualize com `pre-commit autoupdate --freeze`.
+default_install_hook_types: [pre-commit]
+fail_fast: false
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: no-commit-to-branch
+        args: [--branch, main]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e  # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: 38633d9dcfcefeec97cfd6ca7d3466f08dd696d4  # frozen: v0.17.7
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: check-pii
+        name: bloquear CPF/NIT e documentos reais
+        entry: python tools/check_pii.py
+        language: python
+        types: [file]
+      - id: validar-fontes
+        name: validar registro de fontes oficiais
+        entry: python tools/validar_fontes.py
+        language: python
+        additional_dependencies: [PyYAML==6.0.4]
+        files: ^config/fontes\.yaml$
+        pass_filenames: false

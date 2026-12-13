@@ -1,0 +1,6 @@
+# Ferramentas de desenvolvimento e verificação de segurança (versões fixadas).
+# Dependabot abre PRs de atualização semanalmente.
+pre-commit==4.7.0
+pytest==9.2.0
+PyYAML==6.0.4
+ruff==0.17.7

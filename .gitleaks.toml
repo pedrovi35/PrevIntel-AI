@@ -1,0 +1,33 @@
+# Configuração do gitleaks: regras padrão + chaves dos provedores usados no projeto.
+title = "PrevIntel-AI"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "groq-api-key"
+description = "Chave de API Groq"
+regex = '''\bgsk_[A-Za-z0-9]{40,}\b'''
+keywords = ["gsk_"]
+
+[[rules]]
+id = "openrouter-api-key"
+description = "Chave de API OpenRouter"
+regex = '''\bsk-or-v1-[A-Za-z0-9]{32,}\b'''
+keywords = ["sk-or-v1-"]
+
+[[rules]]
+id = "langfuse-secret-key"
+description = "Chave secreta Langfuse"
+regex = '''\bsk-lf-[A-Za-z0-9-]{20,}\b'''
+keywords = ["sk-lf-"]
+
+[[rules]]
+id = "postgres-url-com-senha"
+description = "URL de conexão com senha embutida"
+regex = '''\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?)://[^:\s/]+:[^@\s]{3,}@[^\s'"]+'''
+keywords = ["postgres", "mysql", "mongodb"]
+
+[allowlist]
+description = "Arquivos de exemplo sem valores reais"
+paths = ['''\.env\.example$''']
